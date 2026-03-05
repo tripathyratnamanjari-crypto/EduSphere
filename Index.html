@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Class 7 Learning Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .active-card { border-left: 5px solid #2563eb; background-color: #eff6ff; }
+        .sticky-player { position: sticky; top: 0; z-index: 50; background: #000; }
+    </style>
+</head>
+<body class="bg-slate-50 pb-20">
+
+    <nav class="bg-white p-4 border-b flex justify-between items-center">
+        <h1 class="font-black text-blue-600 text-xl tracking-tighter">CLASS 7 PRO</h1>
+        <div class="h-8 w-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xs shadow-md">S</div>
+    </nav>
+
+    <div class="sticky-player shadow-2xl">
+        <video id="mainPlayer" class="w-full aspect-video" controls poster="https://via.placeholder.com/800x450?text=Select+a+Lesson+to+Watch">
+            <source id="videoSource" src="" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="p-5 bg-white shadow-sm border-b mb-6">
+        <h2 id="currentTitle" class="text-2xl font-extrabold text-slate-800 leading-tight">Welcome, Student!</h2>
+        <div class="flex items-center gap-2 mt-2">
+            <span id="currentSubject" class="bg-blue-100 text-blue-600 text-[10px] font-bold px-2 py-1 rounded uppercase">Dashboard</span>
+            <span class="text-slate-400 text-[10px]">Academic Year 2026</span>
+        </div>
+    </div>
+
+    <div class="px-5 mb-6">
+        <div class="relative group">
+            <input type="text" id="appSearch" onkeyup="searchApp()" placeholder="Search chapters or subjects..." 
+                   class="w-full p-4 pl-12 rounded-2xl bg-white border-none shadow-sm focus:ring-2 focus:ring-blue-500 transition-all outline-none text-md">
+            <span class="absolute left-4 top-4 opacity-30">🔍</span>
+        </div>
+    </div>
+
+    <div class="px-5">
+        <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4 ml-1">My Lectures</h3>
+        <div id="lectureList" class="space-y-4">
+            </div>
+    </div>
+
+    <div class="fixed bottom-0 w-full bg-white/90 backdrop-blur-md border-t p-3 flex justify-around items-center">
+        <div class="flex flex-col items-center text-blue-600 font-bold text-[10px]">
+            <span class="text-lg">🏠</span>HOME
+        </div>
+        <div class="flex flex-col items-center text-slate-400 font-bold text-[10px]">
+            <span class="text-lg">📖</span>SUBJECTS
+        </div>
+        <div class="flex flex-col items-center text-slate-400 font-bold text-[10px]">
+            <span class="text-lg">📊</span>TESTS
+        </div>
+    </div>
+
+    <script>
+        /** * DATA CONFIGURATION: 
+         * This is where you will add your video links later.
+         */
+        const courseData = [
+            { id: 1, subject: "Mathematics", title: "Chapter 1: Integers", url: "", notes: "" },
+            { id: 2, subject: "Science", title: "Nutrition in Plants", url: "", notes: "" },
+            { id: 3, subject: "English", title: "The Tiny Teacher", url: "", notes: "" },
+            { id: 4, subject: "Mathematics", title: "Chapter 2: Fractions", url: "", notes: "" }
+        ];
+
+        // Function to build the app UI
+        function loadApp(data) {
+            const list = document.getElementById('lectureList');
+            list.innerHTML = "";
+
+            data.forEach(item => {
+                const card = document.createElement
+                
